@@ -140,7 +140,12 @@ class Settings(BaseSettings):
     source_max_bytes: int = 2_000_000
     max_article_fetches_per_run: int = 10
     trend_search_enabled: bool = True
-    trend_search_queries: str = "AI Nvidia semiconductor earnings,India Nifty Sensex markets,India gaming gadgets launches,India cricket sports,India entertainment streaming,India consumer prices workplace"
+    trend_search_queries: str = (
+        "India technology AI startups,India business economy markets,India cricket sports,"
+        "India entertainment streaming,India internet culture memes,India consumer prices workplace,"
+        "global AI model releases,global technology science,global business markets,"
+        "international sports and culture,GitHub open source releases"
+    )
     freshness_window_hours: int = 24
     freshness_half_life_hours: float = 12.0
     max_candidates_per_run: int = 15
