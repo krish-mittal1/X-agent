@@ -12,6 +12,7 @@ import textwrap
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 
 @dataclass(frozen=True)
@@ -56,7 +57,7 @@ def generate_text_card(
     draw.text((95, 92), "ORIGINAL OBSERVATION", fill=(165, 180, 252))
     draw.text((95, 570), f"{language.upper()} · REVIEW DRAFT", fill=(148, 163, 184))
 
-    font = None
+    font: Any = None
     for font_path in (
         "DejaVuSans.ttf",
         "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
