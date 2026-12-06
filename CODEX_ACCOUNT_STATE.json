@@ -23,7 +23,15 @@
     "pending_actions_require_manual_review": true
   },
   "editorial": {
-    "last_completed_cycle": "Phase 6 source/editorial verification",
+    "last_completed_cycle": "Codex-led public research and editorial checkpoint",
+    "research_checkpoint": {
+      "topic": "Soket AI funding and India's homegrown AI stack",
+      "source": "https://www.theweek.in/wire-updates/business/2026/12/05/india-ai-mission-backed-startup-soket-ai-raises-usd-27-million-seed-round-to-build-frontier-ai.html",
+      "source_type": "secondary reported source",
+      "candidate_post": "India's AI story is starting to look less like one giant lab and more like a messy stack: mission funding, Indic-language models, enterprise use-cases and a lot of builders trying to make the pieces work together. That may be less cinematic—but probably more useful.",
+      "evaluation": "Original contextual commentary; avoids repeating the funding figure as an unverified headline; requires a second source before publication.",
+      "publication_status": "manual_review_pending"
+    },
     "prepared_content_requires_review": true,
     "next_task": "Codex-led research and manual-review preparation"
   },
