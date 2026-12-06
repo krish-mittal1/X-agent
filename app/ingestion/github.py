@@ -234,16 +234,28 @@ class GitHubAdapter:
 
     async def fetch(self) -> AdapterResult:
         result = AdapterResult()
-        repos = list(self.repositories)
-        for query in self.search_queries:
+        # Validate explicit repository identifiers before making optional search
+        # requests. This keeps a malformed allowlist fail-closed and avoids
+        # turning a deterministic configuration error into an unrelated JSON
+        # or network failure from the search endpoint.
+        repos: list[str] = []
+        had_invalid_repository = False
+        for repo in self.repositories:
+            if repo.count("/") != 1 or not all(repo.split("/")):
+                result.errors.append(f"invalid repository identifier: {repo!r}")
+                had_invalid_repository = True
+                continue
+            repos.append(repo)
+        # If the caller supplied only malformed explicit repositories, fail
+        # closed instead of issuing unrelated search calls. Search-only mode
+        # (repositories=()) remains fully supported.
+        queries = () if had_invalid_repository and not repos else self.search_queries
+        for query in queries:
             try:
                 repos.extend(r for r in await self._repos_from_search(query) if r not in repos)
             except GitHubRateLimited as exc:
                 result.errors.append(f"GitHub rate limited during search: {exc}")
         for repo in dict.fromkeys(repos):
-            if repo.count("/") != 1:
-                result.errors.append(f"invalid repository identifier: {repo!r}")
-                continue
             try:
                 result.items.extend(await self._releases_for_repo(repo))
             except GitHubRateLimited as exc:
