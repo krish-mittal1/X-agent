@@ -1,6 +1,13 @@
 {
   "controller": "codex",
   "last_checkpoint": "2026-12-06",
+  "automation": {
+    "id": "codex-editorial-checkpoint",
+    "status": "ACTIVE",
+    "interval": "30 minutes",
+    "scope": "current Codex thread while execution is available",
+    "overlap_policy": "prevent overlapping runs"
+  },
   "existing_agent": {
     "status": "decommissioned_paused",
     "compose_project": "/opt/x-agent/compose.prod.yaml",
@@ -41,7 +48,8 @@
       "publication_status": "manual_review_pending"
     },
     "prepared_content_requires_review": true,
-    "next_task": "Codex-led research and manual-review preparation"
+    "next_task": "Codex-led research and manual-review preparation",
+    "latest_session_file": "CODEX_EDITORIAL_SESSION_2026-12-06.md"
   },
   "limitations": [
     "Codex does not remain continuously executing when the desktop session is idle or unavailable",
