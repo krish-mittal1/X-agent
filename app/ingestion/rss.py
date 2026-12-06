@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import calendar
 import re
 from datetime import UTC, datetime
@@ -116,34 +117,43 @@ class RssAdapter:
     async def fetch(self) -> AdapterResult:
         result = AdapterResult()
         article_budget = self.settings.max_article_fetches_per_run
-        for feed_url in self.feed_urls:
+        # Fetch feed documents concurrently, but keep article extraction
+        # sequential so the article budget remains deterministic and bounded.
+        semaphore = asyncio.Semaphore(4)
+
+        async def fetch_feed(feed_url: str) -> tuple[str, str, list[dict[str, Any]]] | str:
             try:
                 normalized_feed = validate_url_shape(feed_url)
             except UnsafeURLError as exc:
-                result.errors.append(f"rejected feed {feed_url}: {exc}")
-                result.rejected += 1
-                continue
+                return f"rejected feed {feed_url}: {exc}"
             try:
-                page = await safe_get(
-                    normalized_feed,
-                    client=self.client,
-                    timeout_seconds=self.settings.http_timeout_seconds,
-                    max_bytes=self.settings.source_max_bytes,
-                    rate_limiter=self.rate_limiter,
-                )
+                async with semaphore:
+                    page = await safe_get(
+                        normalized_feed,
+                        client=self.client,
+                        timeout_seconds=self.settings.http_timeout_seconds,
+                        max_bytes=self.settings.source_max_bytes,
+                        rate_limiter=self.rate_limiter,
+                    )
             except (FetchError, UnsafeURLError, httpx.HTTPError) as exc:
-                result.errors.append(f"feed fetch failed {feed_url}: {exc}")
-                continue
+                return f"feed fetch failed {feed_url}: {exc}"
             try:
                 entries = parse_feed(page.text)
             except SourceAdapterError as exc:
-                result.errors.append(f"{feed_url}: {exc}")
-                continue
+                return f"{feed_url}: {exc}"
 
-            feed_title = ""
             parsed_meta = feedparser.parse(page.text).get("feed", {})
             feed_title = str(parsed_meta.get("title", "") or "")
+            return normalized_feed, feed_title, entries
 
+        fetched_feeds = await asyncio.gather(*(fetch_feed(feed_url) for feed_url in self.feed_urls))
+        for fetched in fetched_feeds:
+            if isinstance(fetched, str):
+                result.errors.append(fetched)
+                if fetched.startswith("rejected feed "):
+                    result.rejected += 1
+                continue
+            normalized_feed, feed_title, entries = fetched
             for entry in entries:
                 item = await self._build_item(
                     entry, normalized_feed, feed_title, article_budget
