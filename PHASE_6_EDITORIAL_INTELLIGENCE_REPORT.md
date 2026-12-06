@@ -72,7 +72,7 @@ The provenance is `generated_locally_from_operator_supplied_text`. This is origi
 
 The app starts the expected scheduler jobs and the monitor can report API/database/readiness health. A recurring RSS run remained marked `running` for tens of minutes because RSS feed and article retrieval is sequential across many feeds. The existing `MAX_ARTICLE_FETCHES_PER_RUN` bound was reduced from 10 to 3, but an isolated manual RSS run still exceeded a 180-second observation window. The job was stopped cleanly; no draft or publish operation was triggered by that manual run.
 
-This is the primary remaining reliability issue. The next engineering change should add bounded feed-level concurrency and per-feed cancellation/timeout reporting, with focused tests, rather than increasing scheduler frequency or silently ignoring stale job rows.
+This was the primary reliability issue. Commit `fca3c1e` now adds bounded feed-level concurrency (four feed documents at a time) while retaining sequential, budget-limited article extraction. The focused RSS tests pass and the change is deployed. A complete long-running production RSS cycle still needs observation after the next scheduled run; increasing scheduler frequency or silently ignoring stale job rows is not a substitute for that verification.
 
 ## Tests and static checks
 
@@ -87,7 +87,7 @@ The skips are environment/provider-dependent tests and remain visible; none were
 
 ## Remaining limitations and next actions
 
-1. Improve RSS ingestion throughput and stale-run recovery, then verify a complete scheduler cycle.
+1. Observe a complete post-deployment RSS ingestion cycle and confirm stale-run recovery under the new concurrency bound.
 2. Add a controlled creative-mode evaluation set (humour, technology, Hinglish, meme, and international commentary) with human review before any publishing enablement.
 3. Keep reply scanning, automated replies, likes, reposts, and video reposting disabled until separately reviewed and explicitly enabled under platform rules and rights checks.
 4. Use analytics only for measured experiments; do not infer reach quality from self-views or missing metrics.
