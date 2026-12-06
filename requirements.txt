@@ -15,3 +15,6 @@ playwright==1.64.1
 psutil==7.2.2
 yt-dlp>=2026.1.1
 pillow>=10.0.0
+# Windows and minimal Python images may not ship the IANA timezone database.
+# ZoneInfo is used by scheduling and growth pacing, so make it explicit.
+tzdata==2025.2
