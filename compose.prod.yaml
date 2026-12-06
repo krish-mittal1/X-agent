@@ -67,7 +67,8 @@ services:
       X_PERSONA_HANDLE: ${X_PERSONA_HANDLE:-ssh_bugs}
       X_AUTH_TOKEN: ${X_AUTH_TOKEN:-}
       X_CT0: ${X_CT0:-}
-      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      # GEMINI_API_KEY is intentionally inherited from env_file (.env). Do not
+      # override it with an empty host-shell interpolation value.
       GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
       LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
       LLM_DAILY_BUDGET_USD: ${LLM_DAILY_BUDGET_USD:-0.0}
