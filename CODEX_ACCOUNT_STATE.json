@@ -1,0 +1,35 @@
+{
+  "controller": "codex",
+  "last_checkpoint": "2026-12-06",
+  "existing_agent": {
+    "status": "decommissioned_paused",
+    "compose_project": "/opt/x-agent/compose.prod.yaml",
+    "app_status": "exited",
+    "monitor_status": "exited",
+    "app_restart_policy": "no",
+    "monitor_restart_policy": "no",
+    "database_preserved": true,
+    "database_container_left_running": true,
+    "repository_preserved": true,
+    "brave_profile_preserved": true
+  },
+  "gemini": {
+    "new_requests_authorized": false,
+    "last_recorded_request": "2026-12-06T20:17:29+05:30",
+    "verification": "request generation must remain paused"
+  },
+  "publishing": {
+    "external_publishing_performed": false,
+    "pending_actions_require_manual_review": true
+  },
+  "editorial": {
+    "last_completed_cycle": "Phase 6 source/editorial verification",
+    "prepared_content_requires_review": true,
+    "next_task": "Codex-led research and manual-review preparation"
+  },
+  "limitations": [
+    "Codex does not remain continuously executing when the desktop session is idle or unavailable",
+    "No unattended external X actions are enabled",
+    "The unrelated /home/ubuntu/video-agent workload was not modified"
+  ]
+}
