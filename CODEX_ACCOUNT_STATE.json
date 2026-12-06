@@ -24,6 +24,14 @@
   },
   "editorial": {
     "last_completed_cycle": "Codex-led public research and editorial checkpoint",
+    "style_directive": {
+      "languages": ["simple conversational English", "Roman Hindi", "natural Hinglish"],
+      "hindi_script": "Latin alphabet only",
+      "default_length": "one or two short sentences",
+      "avoid": ["em dashes", "corporate language", "generic AI catchphrases", "excessive hashtags", "engagement bait"],
+      "priorities": ["original observation", "context-specific humour", "factual support", "quality over quantity"],
+      "interaction_rule": "only prepare relevant, context-specific replies and quote commentary"
+    },
     "research_checkpoint": {
       "topic": "Soket AI funding and India's homegrown AI stack",
       "source": "https://www.theweek.in/wire-updates/business/2026/12/05/india-ai-mission-backed-startup-soket-ai-raises-usd-27-million-seed-round-to-build-frontier-ai.html",
