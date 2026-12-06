@@ -61,7 +61,10 @@ async def optional_advisory_lock(key: str | None):  # type: ignore[no-untyped-de
     if key is None:
         yield True
         return
-    async with advisory_lock(key, wait=True) as acquired:
+    # Never wait on a shared browser resource while holding a PostgreSQL
+    # connection. Waiting jobs can exhaust the pool and make every scheduler
+    # task appear stuck. The next interval will retry naturally.
+    async with advisory_lock(key, wait=False) as acquired:
         yield acquired
 
 

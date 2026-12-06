@@ -35,8 +35,8 @@ class Settings(BaseSettings):
     # --- database ----------------------------------------------------------
     database_url: str = "postgresql+asyncpg://techx:techx@localhost:55432/techx"
     database_echo: bool = False
-    db_pool_size: int = 5
-    db_max_overflow: int = 5
+    db_pool_size: int = 10
+    db_max_overflow: int = 10
     db_pool_recycle_seconds: int = 1800
 
     # --- LLM ---------------------------------------------------------------
