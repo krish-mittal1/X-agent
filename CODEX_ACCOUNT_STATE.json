@@ -31,6 +31,17 @@
   },
   "editorial": {
     "last_completed_cycle": "Codex-led public research and editorial checkpoint",
+    "run_history": [
+      {
+        "timestamp": "2026-12-06T21:19:57+05:30",
+        "trigger": "manual_kickoff_for_scheduler_verification",
+        "sources": 4,
+        "candidates": 3,
+        "style_guard": "passed",
+        "published": 0,
+        "gemini_requests": 0
+      }
+    ],
     "style_directive": {
       "languages": ["simple conversational English", "Roman Hindi", "natural Hinglish"],
       "hindi_script": "Latin alphabet only",
@@ -40,11 +51,20 @@
       "interaction_rule": "only prepare relevant, context-specific replies and quote commentary"
     },
     "research_checkpoint": {
-      "topic": "Soket AI funding and India's homegrown AI stack",
-      "source": "https://www.theweek.in/wire-updates/business/2026/12/05/india-ai-mission-backed-startup-soket-ai-raises-usd-27-million-seed-round-to-build-frontier-ai.html",
-      "source_type": "secondary reported source",
-      "candidate_post": "India's AI story is starting to look less like one giant lab and more like a messy stack: mission funding, Indic-language models, enterprise use-cases and a lot of builders trying to make the pieces work together. That may be less cinematic—but probably more useful.",
-      "evaluation": "Original contextual commentary; avoids repeating the funding figure as an unverified headline; requires a second source before publication.",
+      "topic": "India's homegrown AI stack and the shift from model novelty to deployment",
+      "sources": [
+        "https://techcrunch.com/2026/12/01/india-leads-sokets-27m-round-after-vcs-doubted-its-ai-model-ambitions/",
+        "https://www.theweek.in/wire-updates/business/2026/12/05/india-ai-mission-backed-startup-soket-ai-raises-usd-27-million-seed-round-to-build-frontier-ai.html",
+        "https://www.axios.com/2026/12/01/amazon-ai-price-wars-ergo-open-weight-model",
+        "https://www.techradar.com/pro/aws-unveils-ergo-its-us-made-open-weight-ai-model-as-worries-over-global-crackdown-looms"
+      ],
+      "source_type": "independent secondary reports",
+      "candidate_posts": [
+        "India ka AI stack ab ek single blockbuster nahi lagta. Mission funding, Indic models aur startups apna-apna episode chala rahe hain.",
+        "The interesting part of India's AI story is not one giant lab. It is the messy stack of public compute, Indic models and teams trying to make the pieces useful.",
+        "Open-weight AI is moving from a research flex to a deployment decision. The hard part is still making it useful without turning setup into a second project."
+      ],
+      "evaluation": "Short original commentary grounded in current reporting; no funding figure is repeated as a standalone claim; all candidates passed codex_style_guard.py.",
       "publication_status": "manual_review_pending"
     },
     "prepared_content_requires_review": true,

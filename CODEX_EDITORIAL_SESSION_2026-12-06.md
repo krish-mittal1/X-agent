@@ -6,40 +6,26 @@
 
 ## Research inputs
 
-- India AI startup funding: [The Week report on Soket AI](https://www.theweek.in/wire-updates/business/2026/12/05/india-ai-mission-backed-startup-soket-ai-raises-usd-27-million-seed-round-to-build-frontier-ai.html)
-- Indian cricket fixtures: [BCCI match listings](https://www.bcci.tv/matches)
-- India internet culture signals: [Convosight India moments](https://www.convosight.com/tools/moments/india)
-- Global open-weight AI: [TechRadar report on AWS Ergo](https://www.techradar.com/pro/aws-unveils-ergo-its-us-made-open-weight-ai-model-as-worries-over-global-crackdown-looms)
+- India AI startup funding: [TechCrunch report on Soket AI](https://techcrunch.com/2026/12/01/india-leads-sokets-27m-round-after-vcs-doubted-its-ai-model-ambitions/) and [The Week report](https://www.theweek.in/wire-updates/business/2026/12/05/india-ai-mission-backed-startup-soket-ai-raises-usd-27-million-seed-round-to-build-frontier-ai.html)
+- Global open-weight AI: [Axios report on Amazon's Ergo](https://www.axios.com/2026/12/01/amazon-ai-price-wars-ergo-open-weight-model) and [TechRadar report](https://www.techradar.com/pro/aws-unveils-ergo-its-us-made-open-weight-ai-model-as-worries-over-global-crackdown-looms)
 
 ## Original post candidates
 
 ### 1. Technology, Hinglish
 
-India ka AI stack ab ek single blockbuster nahi lagta. Mission funding, Indic models, startups aur developers sab apna-apna episode chala rahe hain.
+India ka AI stack ab ek single blockbuster nahi lagta. Mission funding, Indic models aur startups apna-apna episode chala rahe hain.
 
 ### 2. Technology, English
 
-The interesting part of India’s AI story is not one giant lab. It is the messy stack of mission funding, Indic models, startups and developers trying to make the pieces work together.
+The interesting part of India's AI story is not one giant lab. It is the messy stack of public compute, Indic models and teams trying to make the pieces useful.
 
-### 3. Cricket, Hinglish
+### 3. Technology, English
 
-Cricket calendar dekh ke lagta hai players bhi calendar app ko team member bana chuke hain.
+Open-weight AI is moving from a research flex to a deployment decision. The hard part is still making it useful without turning setup into a second project.
 
-### 4. Internet culture, English
+## Expiry review
 
-The internet can turn one strange phrase into a full-time job for thousands of people before the original poster has finished explaining it.
-
-## Quote-post draft
-
-**Target:** AWS open-weight AI coverage  
-**Source:** [TechRadar](https://www.techradar.com/pro/aws-unveils-ergo-its-us-made-open-weight-ai-model-as-worries-over-global-crackdown-looms)
-
-**Comment:** Open-weight AI is becoming less of a flex and more of a supply-chain decision. The real question is who can make it useful without turning deployment into a second research project.
-
-## Reply draft
-
-**Target context:** Indian AI startup discussion  
-**Reply:** The boring infrastructure layer is usually where the real story is.
+The prior cricket and internet-culture drafts were not refreshed with sufficiently strong current source context in this bounded run, so they are expired and removed from the active set. No stale draft was published.
 
 ## Visual asset
 
@@ -55,9 +41,9 @@ All candidates were checked for em dashes and Devanagari characters with `script
 
 ## Status
 
-- Original posts prepared: 4
-- Quote-post drafts: 1
-- Reply drafts: 1
+- Original posts prepared: 3
+- Quote-post drafts: 0
+- Reply drafts: 0
 - Visual assets: 1
 - Published: 0
 - External X actions: 0
