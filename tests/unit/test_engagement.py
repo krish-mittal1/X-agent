@@ -10,9 +10,11 @@ from app.config import Settings
 from app.growth.engagement import (
     EngagementService,
     extract_tweet_metadata,
+    rank_opportunities,
     rank_timely_candidates,
     rank_viral_candidates,
     rotate_handle_batch,
+    score_opportunity,
 )
 from app.providers.base import LLMResponse, LLMUsage
 from app.publishing.brave_cdp import BraveCDPPublisher
@@ -195,6 +197,21 @@ def test_viral_candidates_strict_mode_rejects_low_or_unmeasured_posts() -> None:
         allow_below_threshold=False,
     )
     assert ranked == []
+
+
+def test_opportunity_score_ranks_relevant_fresh_conversations_without_cutoff() -> None:
+    strong = {
+        "tweet_id": "1", "text": "specific tech thread", "impressions": 1200,
+        "replies": 80, "freshness": 0.95, "relevance": 0.9,
+        "conversation_quality": 0.9, "audience_overlap": 0.8,
+        "commentary_opportunity": 0.9,
+    }
+    weak = {"tweet_id": "2", "text": "old generic post", "impressions": 900000,
+            "freshness": 0.1, "relevance": 0.1}
+    assert score_opportunity(strong, account_followers=1000) > score_opportunity(weak, account_followers=1000)
+    ranked = rank_opportunities([weak, strong], account_followers=1000)
+    assert [item["tweet_id"] for item in ranked] == ["1", "2"]
+    assert "opportunity_score" in ranked[0]
 
 
 @pytest.mark.asyncio

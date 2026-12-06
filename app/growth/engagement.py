@@ -93,6 +93,52 @@ def rank_timely_candidates(
     return [candidate for _, candidate in sorted(ranked, key=lambda row: row[0], reverse=True)]
 
 
+def score_opportunity(candidate: dict[str, Any], *, account_followers: int = 0) -> float:
+    """Score a conversation for human review without applying a viral cutoff.
+
+    Inputs are deliberately optional and missing observations contribute zero;
+    the score is a ranking aid, never evidence that a post should be published.
+    """
+    impressions = max(0, int(candidate.get("impressions") or 0))
+    likes = max(0, int(candidate.get("likes") or 0))
+    replies = max(0, int(candidate.get("replies") or 0))
+    reposts = max(0, int(candidate.get("reposts") or 0))
+    engagement = likes + (2 * replies) + reposts
+    engagement_rate = min(1.0, engagement / max(1, impressions))
+    reach_relative = min(1.0, impressions / max(1, account_followers * 25)) if account_followers else 0.0
+    freshness = max(0.0, min(1.0, float(candidate.get("freshness") or candidate.get("freshness_score") or 0.0)))
+    relevance = max(0.0, min(1.0, float(candidate.get("relevance") or candidate.get("relevance_score") or 0.0)))
+    conversation = max(0.0, min(1.0, float(candidate.get("conversation_quality") or 0.0)))
+    overlap = max(0.0, min(1.0, float(candidate.get("audience_overlap") or 0.0)))
+    contribution = max(0.0, min(1.0, float(candidate.get("commentary_opportunity") or 0.0)))
+    return round(
+        0.22 * freshness
+        + 0.22 * relevance
+        + 0.18 * conversation
+        + 0.14 * overlap
+        + 0.14 * contribution
+        + 0.06 * engagement_rate
+        + 0.04 * reach_relative,
+        4,
+    )
+
+
+def rank_opportunities(
+    candidates: list[dict[str, Any]], *, account_followers: int = 0
+) -> list[dict[str, Any]]:
+    """Return review-only opportunities ranked by explainable composite score."""
+    ranked: list[dict[str, Any]] = []
+    for candidate in candidates:
+        if not candidate.get("tweet_id") or not candidate.get("text"):
+            continue
+        scored = dict(candidate)
+        scored["opportunity_score"] = score_opportunity(
+            scored, account_followers=account_followers
+        )
+        ranked.append(scored)
+    return sorted(ranked, key=lambda item: item["opportunity_score"], reverse=True)
+
+
 @dataclass(frozen=True)
 class BangerProposal:
     target_post_url: str
