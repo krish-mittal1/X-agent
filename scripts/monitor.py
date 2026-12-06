@@ -222,6 +222,21 @@ async def check_database(
                 "SELECT count(*) FROM job_runs "
                 "WHERE status = 'running' AND started_at < now() - interval '30 minutes'",
             )
+            queued_publishing = await _scalar(
+                conn,
+                "SELECT count(*) FROM publishing_jobs "
+                "WHERE status = 'queued' AND (scheduled_for IS NULL OR scheduled_for <= now())",
+            )
+            stale_publishing = await _scalar(
+                conn,
+                "SELECT count(*) FROM publishing_jobs "
+                "WHERE status = 'running' AND started_at < now() - interval '30 minutes'",
+            )
+            failed_publishing = await _scalar(
+                conn,
+                "SELECT count(*) FROM publishing_jobs "
+                "WHERE status = 'failed' AND COALESCE(finished_at, updated_at, created_at) >= now() - interval '24 hours'",
+            )
     except Exception as exc:  # the monitor must never crash; report it instead
         report.add("database", False, f"query failed: {type(exc).__name__}: {str(exc)[:160]}")
         return
@@ -299,6 +314,12 @@ async def check_database(
         "stuck-jobs",
         int(stuck_jobs or 0) == 0,
         f"{int(stuck_jobs or 0)} job(s) marked running for over 30 min",
+    )
+    report.add(
+        "task-queue",
+        int(stale_publishing or 0) == 0,
+        f"{int(queued_publishing or 0)} queued, {int(stale_publishing or 0)} stale running, "
+        f"{int(failed_publishing or 0)} failed publishing task(s) in 24h",
     )
 
 
