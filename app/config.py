@@ -128,10 +128,18 @@ class Settings(BaseSettings):
         "https://timesofindia.indiatimes.com/rssfeeds/913168846.cms,"
         "https://timesofindia.indiatimes.com/rssfeeds/1081479906.cms,"
         "https://timesofindia.indiatimes.com/rssfeeds/2886704.cms,"
-        "https://timesofindia.indiatimes.com/rssfeeds/74317216.cms"
+        "https://timesofindia.indiatimes.com/rssfeeds/74317216.cms,"
+        "https://www.thehindu.com/news/national/feeder/default.rss,"
+        "https://indianexpress.com/section/india/feed/,"
+        "https://techcrunch.com/category/artificial-intelligence/feed/,"
+        "https://www.theverge.com/rss/index.xml,"
+        "https://www.espncricinfo.com/rss/content/story/feeds/0.xml"
     )
-    github_repositories: str = ""
-    github_search_queries: str = ""
+    github_repositories: str = (
+        "huggingface/transformers,ollama/ollama,vllm-project/vllm,"
+        "langchain-ai/langchain"
+    )
+    github_search_queries: str = "generative AI,open source LLM,computer vision"
     github_token: SecretStr | None = None
     github_include_prereleases: bool = False
     http_timeout_seconds: float = 20.0
