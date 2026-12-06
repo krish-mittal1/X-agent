@@ -13,6 +13,7 @@ from app.agent.formats import (
     normalise_format,
     parse_mix,
     requires_numeric_evidence,
+    select_editorial_mode,
 )
 from app.config import load_settings
 
@@ -90,6 +91,12 @@ def test_numeric_evidence_is_required_for_takes_and_reporting_only() -> None:
     # Hyperbole is the whole format in these two.
     assert not requires_numeric_evidence("shitpost")
     assert not requires_numeric_evidence("relatable")
+
+
+def test_editorial_mode_is_separate_from_story_format() -> None:
+    assert select_editorial_mode("AI chip launch", "straight_news") == "technology_ai"
+    assert select_editorial_mode("viral meme from Bengaluru", "straight_news") == "indian_culture_hinglish"
+    assert select_editorial_mode("ordinary market report", "straight_news") == "factual_information"
 
 
 def test_normalise_format_maps_unknown_to_safe_default() -> None:

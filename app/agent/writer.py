@@ -11,7 +11,11 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.agent.critic import EditorialCriticService
 from app.agent.editorial_engine import EditorialEngine
-from app.agent.formats import choose_format, is_factual, requires_numeric_evidence
+from app.agent.formats import (
+    is_factual,
+    requires_numeric_evidence,
+    select_editorial_mode,
+)
 from app.agent.image_relevance import assess_image_attachment, select_document_image
 from app.config import Settings
 from app.logging_config import get_logger
@@ -245,9 +249,10 @@ class ContentWriter:
                 return self._outcome_from_draft(existing)
             documents = await self._load_sources(session, account_id, source_ids)
             primary_doc = documents[0]
-            validation_format = choose_format(
-                self.settings, await self._recent_formats(session, account_id)
-            ).format
+            # The model-selected editorial format is authoritative for claim
+            # policy. Randomly selecting a newsroom format here could apply
+            # factual-news gates to an explicitly comedic candidate.
+            validation_format = "straight_news"
 
         # -------------------------------------------------------------------
         # 1. Multi-Source Research Engine (Stage 1)
@@ -302,6 +307,7 @@ class ContentWriter:
 
         champion = selection_result.champion
         alternatives = selection_result.alternatives
+        validation_format = champion.news_format or validation_format
 
         # -------------------------------------------------------------------
         # 4. Independent Claim Verification on Candidates (Stage 5)
@@ -433,6 +439,9 @@ class ContentWriter:
                 else None,
                 "trending": any(doc.metadata_.get("trending") for doc in documents),
                 "format": champion.news_format,
+                "editorial_mode": select_editorial_mode(
+                    selection_result.topic, champion.news_format
+                ),
                 "validation_format": validation_format,
                 "blocking": blocking,
                 "research_report_id": report.id,

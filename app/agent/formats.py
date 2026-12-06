@@ -70,6 +70,37 @@ COMEDIC_FORMATS = frozenset({
 
 ALL_FORMATS = FACTUAL_FORMATS | COMEDIC_FORMATS
 
+# Editorial modes are deliberately separate from story format.  A technology
+# story can be factual or humorous; the mode controls the creative brief while
+# ``is_factual`` continues to control evidence requirements.
+EDITORIAL_MODES = (
+    "humor_sarcasm",
+    "technology_ai",
+    "indian_culture_hinglish",
+    "international_commentary",
+    "original_meme",
+    "contextual_commentary",
+    "factual_information",
+)
+
+
+def select_editorial_mode(topic: str, news_format: str = "") -> str:
+    """Select a creative brief without changing factual verification semantics."""
+    # Keep format labels out of keyword matching: ``straight_news`` contains
+    # the letters "ai" and would otherwise misclassify ordinary topics.
+    text = topic.lower()
+    if any(k in text for k in ("meme", "viral", "kalesh", "internet culture")):
+        return "indian_culture_hinglish"
+    if any(k in text for k in ("ai", "artificial intelligence", "software", "chip", "tech")):
+        return "technology_ai"
+    if any(k in text for k in ("global", "international", "us ", "europe", "world")):
+        return "international_commentary"
+    if news_format in COMEDIC_FORMATS:
+        return "humor_sarcasm"
+    if news_format in {NEWS_FORMAT_QUOTE, NEWS_FORMAT_VIDEO}:
+        return "contextual_commentary"
+    return "factual_information"
+
 # Formats requiring declared numeric evidence
 NUMERIC_EVIDENCE_FORMATS = frozenset({
     "analysis",

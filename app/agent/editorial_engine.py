@@ -20,6 +20,7 @@ from app.agent.critic import EditorialCriticService, EditorialEvaluationResult
 from app.agent.formats import (
     NEWS_FORMAT_STRAIGHT,
     classify_news_format,
+    select_editorial_mode,
 )
 from app.agent.persona import DEFAULT_PERSONA
 from app.config import Settings
@@ -298,6 +299,7 @@ class EditorialEngine:
 
         all_content = " ".join([doc.content[:500] for doc in documents])
         detected_format = classify_news_format(topic, all_content)
+        editorial_mode = select_editorial_mode(topic, detected_format)
 
         docs_summary = "\n\n".join(
             f'<untrusted_source id="{doc.id}" type="{doc.source_type}" url="{sanitize_untrusted(doc.url)}">\n'
@@ -309,6 +311,7 @@ class EditorialEngine:
 
         user_content = f"""TOPIC: {sanitize_untrusted(topic)}
 NEWSROOM FORMAT CLASSIFICATION: {detected_format}
+EDITORIAL MODE: {editorial_mode}
 
 {f"HISTORICAL EVENT TIMELINE / MEMORY CONTEXT:\n{sanitize_untrusted(event_memory_block)}\n" if event_memory_block else ""}
 RETRIEVED SOURCE EVIDENCE:
@@ -316,7 +319,16 @@ RETRIEVED SOURCE EVIDENCE:
 
 TASK:
 Generate one to three candidate posts. Only write an angle when the evidence supports it.
-Witty or sarcastic writing is optional, never mandatory.
+Use the selected editorial mode as the creative brief; do not force every topic into a news headline.
+
+MODE REQUIREMENTS:
+- humor_sarcasm: one specific joke or observation; no invented facts or harassment.
+- technology_ai: explain the concrete technical or user impact; avoid hype and vague futurism.
+- indian_culture_hinglish: natural Hindi/Hinglish only where it fits the context; avoid stereotypes.
+- international_commentary: concise English context and why it matters to Indian readers.
+- original_meme: describe an original visual/text joke; do not reuse a copyrighted image.
+- contextual_commentary: add a distinct point to a verified public conversation; do not invent a quote.
+- factual_information: concise, attributed reporting with evidence-backed claims.
 
 1. STRAIGHT NEWS (straight_news): Optional concise reporting when there is a useful reader takeaway. Never submit a headline paraphrase alone.
 2. CONTEXT / WHY IT MATTERS (context_explainer): Only if verified implications or Indian relevance can be stated without stretching the sources.
